@@ -1,65 +1,139 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex flex-col gap-12">
+      <section className="hero-panel">
+        <p className="mono">Оригинальная музыка для игровых миров</p>
+        <h1 className="mt-4 text-4xl md:text-5xl leading-tight">
+          Саундтреки, которые заставляют игроков почувствовать атмосферу до появления босса.
+        </h1>
+        <p className="section-lead mt-4 max-w-2xl">
+          Я пишу адаптивные партитуры, темы персонажей и атмосферные системы для студий, которые хотят, чтобы их миры жили. От первого прототипа до релиза — я формирую эмоциональную арку вашей истории.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <span className="chip">Адаптивные слои</span>
+          <span className="chip">Кинематографические моменты</span>
+          <span className="chip">Внедрение в движок</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="mt-8 flex flex-wrap gap-4">
+          <button className="pill-button" type="button">
+            Записаться на консультацию
+          </button>
+          <button className="pill-button" type="button">
+            Послушать избранные треки
+          </button>
         </div>
-      </main>
+      </section>
+
+      <section>
+        <h2 className="section-title">Избранные треки</h2>
+        <p className="section-lead max-w-2xl">
+          Три фирменных композиции для напряжения, удивления и динамики.
+        </p>
+        <div className="grid-3 mt-6">
+          {[
+            {
+              title: "Эхо небесной кузницы",
+              mood: "Мифическое исследование",
+              detail: "Слоистые струнные с развивающимися синтезаторами.",
+            },
+            {
+              title: "Полночный рейд",
+              mood: "Стелс и погоня",
+              detail: "Приглушенные медные и перкуссия для напряжения.",
+            },
+            {
+              title: "Неоновый урожай",
+              mood: "Городское перемещение",
+              detail: "Тёплые пэды и арпеджио.",
+            },
+          ].map((track) => (
+            <div className="section-card" key={track.title}>
+              <p className="mono">{track.mood}</p>
+              <h3 className="mt-3 text-xl">{track.title}</h3>
+              <p className="section-lead mt-3">{track.detail}</p>
+              <p className="mono mt-6">Preview on request</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div className="grid-2">
+          <div className="section-card">
+            <h2 className="section-title">Услуги</h2>
+            <p className="section-lead">
+              Индивидуальная музыка для сюжетных моментов вашей игры. Включает дорожки, лупы и готовые для интеграции файлы.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <span className="chip">Тематические сюиты</span>
+              <span className="chip">Боевая система</span>
+              <span className="chip">Атмосферные зоны</span>
+              <span className="chip">Пакеты для live ops</span>
+            </div>
+          </div>
+          <div className="section-card">
+            <h2 className="section-title">Сотрудничество</h2>
+            <p className="section-lead">
+              Работаю напрямую с гейм-директорами и аудио-лидами. Еженедельные ревью помогают держать музыку в соответствии с изменениями дизайна и целями спринта.
+            </p>
+            <div className="mt-6 grid-2">
+              <div>
+                <p className="mono">Сроки</p>
+                <p className="mt-2">2–10 недель на этап</p>
+              </div>
+              <div>
+                <p className="mono">Результаты</p>
+                <p className="mt-2">Дорожки, лупы, вертикальные срезы</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="section-title">Отзывы</h2>
+        <div className="grid-3 mt-6">
+          {[
+            {
+              quote:
+                "areonDoT превращает абстрактные идеи в цельную звуковую атмосферу.",
+              name: "Ведущий дизайнер, Northlane Studio",
+            },
+            {
+              quote:
+                "Каждый трек был с лупами и дорожками — легко интегрировать.",
+              name: "Аудио-директор, Drift Labs",
+            },
+            {
+              quote:
+                "Трейлер стал мощнее благодаря идеально выстроенному саундтреку.",
+              name: "Продюсер, Emberlight",
+            },
+          ].map((item) => (
+            <div className="section-card" key={item.name}>
+              <p className="section-lead">"{item.quote}"</p>
+              <p className="mono mt-6">{item.name}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" className="section-card">
+        <h2 className="section-title">Контакты</h2>
+        <p className="section-lead max-w-2xl">
+          Отправьте описание игры, референсы или график производства. Я отвечу в течение двух рабочих дней.
+        </p>
+        <div className="mt-6 grid-2">
+          <div>
+            <p className="mono">Почта</p>
+            <p className="mt-2">hello@areondot.audio</p>
+          </div>
+          <div>
+            <p className="mono">Доступность</p>
+            <p className="mt-2">Окно бронирования: Q2 2026</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
